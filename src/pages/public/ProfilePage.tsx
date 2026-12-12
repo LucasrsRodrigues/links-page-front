@@ -12,7 +12,8 @@ import {
   Users,
   Eye,
   Share2,
-  Heart
+  Heart,
+  LinkIcon
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
@@ -152,8 +153,6 @@ const ProfilePage = () => {
             </div>
           ) : (
             profile.links
-              // .filter(link => link.isActive)
-              // .sort((a, b) => a.position - b.position)
               .map((link) => (
                 <Card
                   key={link.id}
@@ -163,23 +162,13 @@ const ProfilePage = () => {
                   )}
                   onClick={() => handleLinkClick(link.id)}
                 >
-                  {/* Background gradient */}
-                  <div className={cn(
-                    "absolute inset-0 bg-gradient-to-r opacity-10 group-hover:opacity-20 transition-opacity",
-                    link.color || "from-blue-500 to-purple-500"
-                  )} />
-
                   <div className="relative p-4 flex items-center space-x-4">
-                    {/* Icon */}
+                    {/* Icon com cor sólida */}
                     <div className={cn(
-                      "w-12 h-12 rounded-xl bg-gradient-to-r flex items-center justify-center text-white",
-                      link.color || "from-blue-500 to-purple-500"
+                      "w-12 h-12 rounded-xl flex items-center justify-center text-white",
+                      link.color || "bg-blue-500"
                     )}>
-                      {link.icon ? (
-                        <span className="text-lg">🔗</span>
-                      ) : (
-                        <ExternalLink className="w-6 h-6" />
-                      )}
+                      <LinkIcon icon={link.icon} className="w-6 h-6" />
                     </div>
 
                     {/* Content */}

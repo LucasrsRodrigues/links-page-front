@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import LinkIcon from './LinkIcon'
 import type { LinkType } from '@/types'
 
 interface LinkCardProps {
@@ -53,28 +54,15 @@ const LinkCard = ({
       )}
       onClick={handleClick}
     >
-      {/* Background gradient */}
-      <div className={cn(
-        "absolute inset-0 bg-gradient-to-r opacity-10 group-hover:opacity-20 transition-opacity",
-        link.color || "from-blue-500 to-purple-500"
-      )} />
-
       <div className="relative p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3 flex-1 min-w-0">
-            {/* Icon */}
+            {/* Icon com cor sólida */}
             <div className={cn(
-              "w-12 h-12 rounded-xl bg-gradient-to-r flex items-center justify-center text-white",
-              link.color || "from-blue-500 to-purple-500"
+              "w-12 h-12 rounded-xl flex items-center justify-center text-white",
+              link.color || "bg-blue-500"
             )}>
-              {link.icon ? (
-                <span className="text-lg">
-                  {/* Icon mapping would go here */}
-                  🔗
-                </span>
-              ) : (
-                <ExternalLink className="w-6 h-6" />
-              )}
+              <LinkIcon icon={link.icon} className="w-6 h-6" />
             </div>
 
             {/* Content */}
